@@ -4,21 +4,22 @@ import java.nio.file.Path;
 
 public class day2 {
     public static void main(String[] args) throws IOException {
-        //make list robot moves thru
-        String map = "";
-        for (int i = 0; i < 9999; i++) {
-            map+=("roygbv");
-        }
-         Path fileName = Path.of("day2data");
-         String instructions = Files.readString(fileName);
-         int ans = 0;
-         int currentpos = 0;
+        String instructions = Files.readString(Path.of("day2data")).trim();
+
+        int ans = 0;
+        int currentPosition = 0; 
         for (int i = 0; i < instructions.length(); i++) {
-            int move = currentpos + map.indexOf(instructions.substring(i)); // should get the number of steps i think
-            ans += move + currentpos;
-            currentpos = map.indexOf(instructions.substring(i));
-            map.substring(currentpos);
-               
+            char target = instructions.charAt(i);
+            int move = 1;
+
+            while ("roygbv".charAt((currentPosition + move) % 6) != target) {
+                move++;
+            }
+
+            ans += move;
+            currentPosition = (currentPosition + move) % 6;
         }
+
+        System.out.println(ans);
     }
 }
